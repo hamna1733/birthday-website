@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: white;
+    font-size: 3em;
+    text-align: center;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    to { transform: scale(1.2); }
+  }
+
+  /* Confetti */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0.9;
+    top: -10px;
+    border-radius: 50%;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh) rotate(360deg);
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday, [DOST KA NAAM]! 🎉</h1>
+
+<!-- Background music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Create confetti
+  for(let i=0;i<100;i++){
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti';
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.background = `hsl(${Math.random()*360}, 100%, 70%)`;
+    confetti.style.width = (Math.random()*10+5) + 'px';
+    confetti.style.height = confetti.style.width;
+    confetti.style.animationDuration = (Math.random()*3+2) + 's';
+    document.body.appendChild(confetti);
+  }
+</script>
+
+</body>
+</html>
